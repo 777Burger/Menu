@@ -1,68 +1,5 @@
 import SwiftUI
-import Security
-import CommonCrypto
-
-private enum PINVault {
-    enum Failure: Error { case unavailable }
-
-    static var query: [String: Any] {
-        [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: Bundle.main.bundleIdentifier ?? "com.burger777.app",
-            kSecAttrAccount as String: "admin.pbkdf2-sha256.v1"
-        ]
-    }
-
-    static func read() throws -> Data? {
-        var request = query
-        request[kSecReturnData as String] = true
-        request[kSecMatchLimit as String] = kSecMatchLimitOne
-        var value: CFTypeRef?
-        let status = SecItemCopyMatching(request as CFDictionary, &value)
-        if status == errSecItemNotFound { return nil }
-        guard status == errSecSuccess, let bytes = value as? Data,
-              bytes.count == 48 else { throw Failure.unavailable }
-        return bytes
-    }
-
-    private static func derive(_ pin: String, salt: [UInt8]) throws -> Data {
-        var digest = [UInt8](repeating: 0, count: 32)
-        let status = pin.withCString { password in
-            CCKeyDerivationPBKDF(
-                CCPBKDFAlgorithm(kCCPBKDF2), password, pin.utf8.count,
-                salt, salt.count, CCPseudoRandomAlgorithm(kCCPRFHmacAlgSHA256),
-                180_000, &digest, 32
-            )
-        }
-        guard status == kCCSuccess else { throw Failure.unavailable }
-        return Data(digest)
-    }
-
-    static func verify(_ pin: String) throws -> Bool {
-        guard let record = try read() else { throw Failure.unavailable }
-        let candidate = try derive(pin, salt: Array(record.prefix(16)))
-        var difference: UInt8 = 0
-        for (a, b) in zip(candidate, record.suffix(32)) { difference |= a ^ b }
-        return difference == 0
-    }
-
-    static func store(_ pin: String, replacing: Bool) throws {
-        let salt = (0..<16).map { _ in UInt8.random(in: .min ... .max) }
-        let record = try Data(salt) + derive(pin, salt: salt)
-        let attributes: [String: Any] = [
-            kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
-            kSecValueData as String: record
-        ]
-        let status: OSStatus
-        if replacing {
-            status = SecItemUpdate(query as CFDictionary, attributes as CFDictionary)
-        } else {
-            let item = query.merging(attributes) { _, value in value }
-            status = SecItemAdd(item as CFDictionary, nil)
-        }
-        guard status == errSecSuccess else { throw Failure.unavailable }
-    }
-}
+import Combine
 
 @MainActor
 final class Access: ObservableObject {
@@ -134,6 +71,8 @@ final class Access: ObservableObject {
                 let valid = try await Task.detached(priority: .userInitiated) {
                     if mode == .unlock { return try PINVault.verify(pin) }
                     try PINVault.store(pin, replacing: mode == .change)
+                    // Require a successful read through the same path used after relaunch.
+                    guard try PINVault.verify(pin) else { throw PINVault.Failure.unavailable }
                     return true
                 }.value
                 guard generation == token else {
@@ -152,8 +91,14 @@ final class Access: ObservableObject {
                 defaults.set(try? JSONEncoder().encode(throttle), forKey: Self.throttleKey)
             } catch {
                 guard generation == token else { return }
+                if mode == .create {
+                    // A first write may have succeeded before a failed read-back.
+                    // Retry must check for that record before allowing another creation.
+                    show(.unavailable)
+                    return
+                }
                 busy = false
-                message = "تعذّر الوصول إلى سلسلة المفاتيح. أعد المحاولة."
+                message = "تعذّر الوصول إلى بيانات الدخول. أعد المحاولة."
             }
         }
     }

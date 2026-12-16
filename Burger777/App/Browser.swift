@@ -6,7 +6,7 @@ import Network
 
 @MainActor
 final class Browser: NSObject, ObservableObject {
-    @Published private(set) var settings = Burger777Configuration.read()
+    @Published private(set) var settings = ConfigurationStore().read()
     @Published private(set) var hasMenu = false
     @Published private(set) var syncing = false
     @Published private(set) var schedule = RefreshPlan()
@@ -25,8 +25,7 @@ final class Browser: NSObject, ObservableObject {
     private var displayLink: CADisplayLink?
     private var motion = ScrollPlan(now: CACurrentMediaTime())
     private let monitor = NWPathMonitor()
-    private let pageScript = Bundle.main.url(forResource: "Burger777Page", withExtension: "js")
-        .flatMap { try? String(contentsOf: $0, encoding: .utf8) }
+    private let pageScript = PageProtections.source
 
     override init() {
         super.init()
@@ -61,7 +60,7 @@ final class Browser: NSObject, ObservableObject {
 
     func apply(_ next: Burger777Configuration) throws {
         guard next.isValid else { throw URLError(.badURL) }
-        try next.save()
+        try ConfigurationStore().save(next)
         let changed = next.home != settings.home
         settings = next
         if changed {
@@ -81,6 +80,7 @@ final class Browser: NSObject, ObservableObject {
 
     func setPresentation(active: Bool, customer: Bool) {
         self.active = active
+        if showingCustomer && !customer { surface.endEditing(true) }
         showingCustomer = customer
         surface.isUserInteractionEnabled = active && customer
         UIApplication.shared.isIdleTimerDisabled = active
@@ -261,6 +261,7 @@ extension Browser: UIGestureRecognizerDelegate, UIScrollViewDelegate {
 
     func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
                            shouldReceive touch: UITouch) -> Bool {
+        guard showingCustomer && active else { return false }
         if gestureRecognizer is UITapGestureRecognizer {
             let point = touch.location(in: surface)
             return point.x >= surface.bounds.width - 100 && point.y <= 100
