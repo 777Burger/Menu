@@ -1,0 +1,419 @@
+// !$*UTF8*$!
+{
+    archiveVersion = 1;
+    classes = {};
+    objectVersion = 56;
+    objects = {
+
+/* Begin PBXBuildFile section */
+		A5F12ACB3172C37193DA3C04 /* Burger777App.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 445029240106CB45232C8C56 /* Burger777App.swift */;
+		};
+		FDE24CDD9A0394D2C996387D /* Access.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = BF815A3DD510F6F960343079 /* Access.swift */;
+		};
+		B16A4FC63659E1154744273D /* AdminView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = CD40FB1C2F5E9D956878943A /* AdminView.swift */;
+		};
+		0D921BDD1D4936EB95CBCE31 /* Brand.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 820BD5DA636754A0B72925C5 /* Brand.swift */;
+		};
+		637AD78DA99124B5727716E9 /* Browser.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = D0A752A09EB1B3AB074E1328 /* Browser.swift */;
+		};
+		7ED29477FDFF963F6389F2FD /* PINView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = C1987DF88C04DBC56C8CA5E3 /* PINView.swift */;
+		};
+		87C2A0B19E6AE23900E6F07C /* Burger777Configuration.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 7204CCF5E4F8B55E89F1F60F /* Burger777Configuration.swift */;
+		};
+		A6667AE49FBD771E12C02B57 /* RefreshPlan.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = FB9E5BEA346004349173F098 /* RefreshPlan.swift */;
+		};
+		71A3CFAD46E08941475733EE /* ScrollPlan.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 4ED203E05ADC9C7397A249A3 /* ScrollPlan.swift */;
+		};
+		74CA07308CC5B00FE4990454 /* Assets.xcassets in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 425AED70B1FDE1DB67CE3DA6 /* Assets.xcassets */;
+		};
+		08F36E2495BFE3ADB7C394D7 /* Burger777Page.js in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 52772814B2ECF0A181C294C7 /* Burger777Page.js */;
+		};
+		C13A2D8065F3ECE8D105C8D0 /* PrivacyInfo.xcprivacy in Resources */ = {
+			isa = PBXBuildFile;
+			fileRef = 277FFC88B6675AA3DA37F68F /* PrivacyInfo.xcprivacy */;
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		445029240106CB45232C8C56 /* Burger777App.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Burger777App.swift";
+			sourceTree = "<group>";
+		};
+		BF815A3DD510F6F960343079 /* Access.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Access.swift";
+			sourceTree = "<group>";
+		};
+		CD40FB1C2F5E9D956878943A /* AdminView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "AdminView.swift";
+			sourceTree = "<group>";
+		};
+		820BD5DA636754A0B72925C5 /* Brand.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Brand.swift";
+			sourceTree = "<group>";
+		};
+		D0A752A09EB1B3AB074E1328 /* Browser.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Browser.swift";
+			sourceTree = "<group>";
+		};
+		C1987DF88C04DBC56C8CA5E3 /* PINView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "PINView.swift";
+			sourceTree = "<group>";
+		};
+		7204CCF5E4F8B55E89F1F60F /* Burger777Configuration.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Burger777Configuration.swift";
+			sourceTree = "<group>";
+		};
+		FB9E5BEA346004349173F098 /* RefreshPlan.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "RefreshPlan.swift";
+			sourceTree = "<group>";
+		};
+		4ED203E05ADC9C7397A249A3 /* ScrollPlan.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "ScrollPlan.swift";
+			sourceTree = "<group>";
+		};
+		425AED70B1FDE1DB67CE3DA6 /* Assets.xcassets */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = "Assets.xcassets";
+			sourceTree = "<group>";
+		};
+		52772814B2ECF0A181C294C7 /* Burger777Page.js */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.javascript;
+			path = "Burger777Page.js";
+			sourceTree = "<group>";
+		};
+		277FFC88B6675AA3DA37F68F /* PrivacyInfo.xcprivacy */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xml;
+			path = "PrivacyInfo.xcprivacy";
+			sourceTree = "<group>";
+		};
+		5D7D334F63253E24D6E36F90 /* Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = "Info.plist";
+			sourceTree = "<group>";
+		};
+		64AB54CB5B0B5C9C9D918B54 /* main.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "main.swift";
+			sourceTree = "<group>";
+		};
+		2149F371E6AB06AB5B09408D /* README.md */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = net.daringfireball.markdown;
+			path = "README.md";
+			sourceTree = "<group>";
+		};
+		676A214FBD980261F26E29C9 /* Burger777.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = "Burger777.app";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		344A352085EE9B65AC5A839E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		BCA8B754D5BB7803B9B072A8 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				445029240106CB45232C8C56 /* Burger777App.swift */,
+				BF815A3DD510F6F960343079 /* Access.swift */,
+				CD40FB1C2F5E9D956878943A /* AdminView.swift */,
+				820BD5DA636754A0B72925C5 /* Brand.swift */,
+				D0A752A09EB1B3AB074E1328 /* Browser.swift */,
+				C1987DF88C04DBC56C8CA5E3 /* PINView.swift */,
+				425AED70B1FDE1DB67CE3DA6 /* Assets.xcassets */,
+				52772814B2ECF0A181C294C7 /* Burger777Page.js */,
+				277FFC88B6675AA3DA37F68F /* PrivacyInfo.xcprivacy */,
+				5D7D334F63253E24D6E36F90 /* Info.plist */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		990EF5D838D3733C2FA8A4F2 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				7204CCF5E4F8B55E89F1F60F /* Burger777Configuration.swift */,
+				FB9E5BEA346004349173F098 /* RefreshPlan.swift */,
+				4ED203E05ADC9C7397A249A3 /* ScrollPlan.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		8ABEC8349F50F01978672F5A /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				64AB54CB5B0B5C9C9D918B54 /* main.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		16D3D1FD4323924623463A1F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				676A214FBD980261F26E29C9 /* Burger777.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		47753857F6CA523D99048A5C = {
+			isa = PBXGroup;
+			children = (
+				BCA8B754D5BB7803B9B072A8 /* App */,
+				990EF5D838D3733C2FA8A4F2 /* Core */,
+				8ABEC8349F50F01978672F5A /* Tests */,
+				2149F371E6AB06AB5B09408D /* README.md */,
+				16D3D1FD4323924623463A1F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		62A4E8058231D745CD01CE7C /* Burger777 */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CB820AFB93E42D1630170B33 /* Build configuration list for PBXNativeTarget "Burger777" */;
+			buildPhases = (
+				9A5117DB62F4057162CDC9A6 /* Sources */,
+				344A352085EE9B65AC5A839E /* Frameworks */,
+				57705CABA8C83601A9C92F4D /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = "Burger777";
+			productName = "Burger777";
+			productReference = 676A214FBD980261F26E29C9 /* Burger777.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BD7FBB6A78742622C969732F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+                BuildIndependentTargetsInParallel = 1;
+                LastSwiftUpdateCheck = 1600;
+                LastUpgradeCheck = 1600;
+                TargetAttributes = {
+                    62A4E8058231D745CD01CE7C = {
+                        CreatedOnToolsVersion = 16.0;
+                        ProvisioningStyle = Automatic;
+                    };
+                };
+            };
+			buildConfigurationList = 4718042A6AFECAC411217117 /* Build configuration list for PBXProject "Burger777" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ar;
+			hasScannedForEncodings = 0;
+			knownRegions = (ar, en, Base,);
+			mainGroup = 47753857F6CA523D99048A5C;
+			productRefGroup = 16D3D1FD4323924623463A1F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				62A4E8058231D745CD01CE7C /* Burger777 */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		57705CABA8C83601A9C92F4D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				74CA07308CC5B00FE4990454 /* Assets.xcassets in Resources */,
+				08F36E2495BFE3ADB7C394D7 /* Burger777Page.js in Resources */,
+				C13A2D8065F3ECE8D105C8D0 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9A5117DB62F4057162CDC9A6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A5F12ACB3172C37193DA3C04 /* Burger777App.swift in Sources */,
+				FDE24CDD9A0394D2C996387D /* Access.swift in Sources */,
+				B16A4FC63659E1154744273D /* AdminView.swift in Sources */,
+				0D921BDD1D4936EB95CBCE31 /* Brand.swift in Sources */,
+				637AD78DA99124B5727716E9 /* Browser.swift in Sources */,
+				7ED29477FDFF963F6389F2FD /* PINView.swift in Sources */,
+				87C2A0B19E6AE23900E6F07C /* Burger777Configuration.swift in Sources */,
+				A6667AE49FBD771E12C02B57 /* RefreshPlan.swift in Sources */,
+				71A3CFAD46E08941475733EE /* ScrollPlan.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		B1E3D70049D13E5536BD21D1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		42766A3BF33403D69B09EF2F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E130A21F856F620B0FECC613 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.burger777.app;
+				PRODUCT_MODULE_NAME = Burger777;
+				PRODUCT_NAME = "Burger777";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "2";
+			};
+			name = Debug;
+		};
+		48FD274CCD80046F3ACA46AC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.burger777.app;
+				PRODUCT_MODULE_NAME = Burger777;
+				PRODUCT_NAME = "Burger777";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4718042A6AFECAC411217117 /* Build configuration list for PBXProject "Burger777" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B1E3D70049D13E5536BD21D1 /* Debug */,
+				42766A3BF33403D69B09EF2F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CB820AFB93E42D1630170B33 /* Build configuration list for PBXNativeTarget "Burger777" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E130A21F856F620B0FECC613 /* Debug */,
+				48FD274CCD80046F3ACA46AC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = BD7FBB6A78742622C969732F /* Project object */;
+}
