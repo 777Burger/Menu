@@ -8,7 +8,7 @@ private enum PINVault {
     static var query: [String: Any] {
         [
             kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: Bundle.main.bundleIdentifier ?? "777.Kiosk",
+            kSecAttrService as String: Bundle.main.bundleIdentifier ?? "com.burger777.app",
             kSecAttrAccount as String: "admin.pbkdf2-sha256.v1"
         ]
     }

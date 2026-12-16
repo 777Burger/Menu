@@ -28,7 +28,7 @@ enum MenuAddress {
     }
 }
 
-struct KioskConfiguration: Codable, Equatable {
+struct Burger777Configuration: Codable, Equatable {
     var home = MenuAddress.original
     var refreshMinutes = 30       // 0 disables scheduled refreshes
     var autoScroll = true

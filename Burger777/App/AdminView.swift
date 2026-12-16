@@ -8,7 +8,7 @@ struct AdminView: View {
     @ObservedObject var browser: Browser
     @ObservedObject var brand: Brand
     @ObservedObject var access: Access
-    @State private var draft: KioskConfiguration
+    @State private var draft: Burger777Configuration
     @State private var address: String
     @State private var photo: PhotosPickerItem?
     @State private var importing = false
@@ -31,7 +31,7 @@ struct AdminView: View {
                 RestaurantMark(logo: brand.logo, size: 64)
                 VStack(alignment: .leading, spacing: 6) {
                     Text("لوحة الإدارة").font(.title.bold())
-                    Text("777 Kiosk").font(.subheadline.weight(.semibold))
+                    Text("Burger777").font(.subheadline.weight(.semibold))
                         .foregroundColor(Palette.amber)
                         .environment(\.layoutDirection, .leftToRight)
                 }

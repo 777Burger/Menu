@@ -6,7 +6,7 @@ import Network
 
 @MainActor
 final class Browser: NSObject, ObservableObject {
-    @Published private(set) var settings = KioskConfiguration.read()
+    @Published private(set) var settings = Burger777Configuration.read()
     @Published private(set) var hasMenu = false
     @Published private(set) var syncing = false
     @Published private(set) var schedule = RefreshPlan()
@@ -25,7 +25,7 @@ final class Browser: NSObject, ObservableObject {
     private var displayLink: CADisplayLink?
     private var motion = ScrollPlan(now: CACurrentMediaTime())
     private let monitor = NWPathMonitor()
-    private let pageScript = Bundle.main.url(forResource: "KioskPage", withExtension: "js")
+    private let pageScript = Bundle.main.url(forResource: "Burger777Page", withExtension: "js")
         .flatMap { try? String(contentsOf: $0, encoding: .utf8) }
 
     override init() {
@@ -54,12 +54,12 @@ final class Browser: NSObject, ObservableObject {
                 if restored, self.schedule.retryAt != nil, !self.syncing { self.sync() }
             }
         }
-        monitor.start(queue: DispatchQueue(label: "kiosk.network"))
+        monitor.start(queue: DispatchQueue(label: "com.burger777.network"))
     }
 
     deinit { monitor.cancel() }
 
-    func apply(_ next: KioskConfiguration) throws {
+    func apply(_ next: Burger777Configuration) throws {
         guard next.isValid else { throw URLError(.badURL) }
         try next.save()
         let changed = next.home != settings.home

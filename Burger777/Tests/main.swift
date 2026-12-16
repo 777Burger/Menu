@@ -34,11 +34,11 @@ let custom = URL(string: "https://example.com:8088/menu/")!
 check(MenuAddress.permits(URL(string: "https://example.com:8088/item/")!, from: custom), "custom port")
 check(!MenuAddress.permits(URL(string: "https://example.com")!, from: custom), "custom port mismatch")
 
-private var config = KioskConfiguration()
-let suite = "test.777Kiosk.\(UUID().uuidString)"
+private var config = Burger777Configuration()
+let suite = "test.Burger777.\(UUID().uuidString)"
 let defaults = UserDefaults(suiteName: suite)!
 defer { defaults.removePersistentDomain(forName: suite) }
-check(KioskConfiguration.read(from: defaults) == config, "factory settings")
+check(Burger777Configuration.read(from: defaults) == config, "factory settings")
 config.home = custom
 config.idleSeconds = 10
 config.pointsPerSecond = 55
@@ -46,13 +46,13 @@ config.autoScroll = false
 config.refreshMinutes = 0
 config.showLogo = true
 try config.save(to: defaults)
-check(KioskConfiguration.read(from: defaults) == config, "all settings persist")
+check(Burger777Configuration.read(from: defaults) == config, "all settings persist")
 var corrupt = config
 corrupt.idleSeconds = -5
 try corrupt.save(to: defaults)
-check(KioskConfiguration.read(from: defaults) == KioskConfiguration(), "out-of-range data")
+check(Burger777Configuration.read(from: defaults) == Burger777Configuration(), "out-of-range data")
 defaults.set(Data([0xff]), forKey: "configuration.v1")
-check(KioskConfiguration.read(from: defaults) == KioskConfiguration(), "malformed data")
+check(Burger777Configuration.read(from: defaults) == Burger777Configuration(), "malformed data")
 
 let t0 = Date(timeIntervalSince1970: 1_700_000_000)
 func t(_ seconds: Double) -> Date { t0.addingTimeInterval(seconds) }
@@ -122,4 +122,4 @@ for fps in [15, 30, 60, 120] {
     }
     check(abs(location - 50) < 1, "5 pt/s independent of frame rate at \(fps) Hz")
 }
-print("Passed \(checks) checks in Kiosk Core.")
+print("Passed \(checks) checks in Burger777 Core.")

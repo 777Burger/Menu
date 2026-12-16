@@ -1,10 +1,10 @@
 import SwiftUI
 
 @main
-struct KioskApp: App {
+struct Burger777App: App {
     var body: some Scene {
         WindowGroup {
-            KioskRoot()
+            Burger777Root()
                 .preferredColorScheme(.dark)
                 .tint(Palette.amber)
                 .statusBarHidden(true)
@@ -14,7 +14,7 @@ struct KioskApp: App {
 }
 
 @MainActor
-private struct KioskRoot: View {
+private struct Burger777Root: View {
     @Environment(\.scenePhase) private var phase
     @StateObject private var access = Access()
     @StateObject private var browser = Browser()

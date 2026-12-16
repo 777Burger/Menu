@@ -27,7 +27,7 @@ struct ScrollPlan {
     }
 
     mutating func step(now: TimeInterval, position: Double, limit: Double,
-                       configuration: KioskConfiguration) -> Action {
+                       configuration: Burger777Configuration) -> Action {
         if let lastInput {
             guard now - lastInput >= Double(configuration.idleSeconds) else { return .none }
             self = ScrollPlan(now: now)

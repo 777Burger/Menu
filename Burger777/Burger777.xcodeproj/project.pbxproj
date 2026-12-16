@@ -6,9 +6,9 @@
     objects = {
 
 /* Begin PBXBuildFile section */
-		A5F12ACB3172C37193DA3C04 /* KioskApp.swift in Sources */ = {
+		A5F12ACB3172C37193DA3C04 /* Burger777App.swift in Sources */ = {
 			isa = PBXBuildFile;
-			fileRef = 445029240106CB45232C8C56 /* KioskApp.swift */;
+			fileRef = 445029240106CB45232C8C56 /* Burger777App.swift */;
 		};
 		FDE24CDD9A0394D2C996387D /* Access.swift in Sources */ = {
 			isa = PBXBuildFile;
@@ -30,9 +30,9 @@
 			isa = PBXBuildFile;
 			fileRef = C1987DF88C04DBC56C8CA5E3 /* PINView.swift */;
 		};
-		87C2A0B19E6AE23900E6F07C /* KioskConfiguration.swift in Sources */ = {
+		87C2A0B19E6AE23900E6F07C /* Burger777Configuration.swift in Sources */ = {
 			isa = PBXBuildFile;
-			fileRef = 7204CCF5E4F8B55E89F1F60F /* KioskConfiguration.swift */;
+			fileRef = 7204CCF5E4F8B55E89F1F60F /* Burger777Configuration.swift */;
 		};
 		A6667AE49FBD771E12C02B57 /* RefreshPlan.swift in Sources */ = {
 			isa = PBXBuildFile;
@@ -46,9 +46,9 @@
 			isa = PBXBuildFile;
 			fileRef = 425AED70B1FDE1DB67CE3DA6 /* Assets.xcassets */;
 		};
-		08F36E2495BFE3ADB7C394D7 /* KioskPage.js in Resources */ = {
+		08F36E2495BFE3ADB7C394D7 /* Burger777Page.js in Resources */ = {
 			isa = PBXBuildFile;
-			fileRef = 52772814B2ECF0A181C294C7 /* KioskPage.js */;
+			fileRef = 52772814B2ECF0A181C294C7 /* Burger777Page.js */;
 		};
 		C13A2D8065F3ECE8D105C8D0 /* PrivacyInfo.xcprivacy in Resources */ = {
 			isa = PBXBuildFile;
@@ -57,10 +57,10 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		445029240106CB45232C8C56 /* KioskApp.swift */ = {
+		445029240106CB45232C8C56 /* Burger777App.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
-			path = "KioskApp.swift";
+			path = "Burger777App.swift";
 			sourceTree = "<group>";
 		};
 		BF815A3DD510F6F960343079 /* Access.swift */ = {
@@ -93,10 +93,10 @@
 			path = "PINView.swift";
 			sourceTree = "<group>";
 		};
-		7204CCF5E4F8B55E89F1F60F /* KioskConfiguration.swift */ = {
+		7204CCF5E4F8B55E89F1F60F /* Burger777Configuration.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
-			path = "KioskConfiguration.swift";
+			path = "Burger777Configuration.swift";
 			sourceTree = "<group>";
 		};
 		FB9E5BEA346004349173F098 /* RefreshPlan.swift */ = {
@@ -117,10 +117,10 @@
 			path = "Assets.xcassets";
 			sourceTree = "<group>";
 		};
-		52772814B2ECF0A181C294C7 /* KioskPage.js */ = {
+		52772814B2ECF0A181C294C7 /* Burger777Page.js */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.javascript;
-			path = "KioskPage.js";
+			path = "Burger777Page.js";
 			sourceTree = "<group>";
 		};
 		277FFC88B6675AA3DA37F68F /* PrivacyInfo.xcprivacy */ = {
@@ -147,11 +147,11 @@
 			path = "README.md";
 			sourceTree = "<group>";
 		};
-		676A214FBD980261F26E29C9 /* 777 Kiosk.app */ = {
+		676A214FBD980261F26E29C9 /* Burger777.app */ = {
 			isa = PBXFileReference;
 			explicitFileType = wrapper.application;
 			includeInIndex = 0;
-			path = "777 Kiosk.app";
+			path = "Burger777.app";
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 /* End PBXFileReference section */
@@ -170,14 +170,14 @@
 		BCA8B754D5BB7803B9B072A8 /* App */ = {
 			isa = PBXGroup;
 			children = (
-				445029240106CB45232C8C56 /* KioskApp.swift */,
+				445029240106CB45232C8C56 /* Burger777App.swift */,
 				BF815A3DD510F6F960343079 /* Access.swift */,
 				CD40FB1C2F5E9D956878943A /* AdminView.swift */,
 				820BD5DA636754A0B72925C5 /* Brand.swift */,
 				D0A752A09EB1B3AB074E1328 /* Browser.swift */,
 				C1987DF88C04DBC56C8CA5E3 /* PINView.swift */,
 				425AED70B1FDE1DB67CE3DA6 /* Assets.xcassets */,
-				52772814B2ECF0A181C294C7 /* KioskPage.js */,
+				52772814B2ECF0A181C294C7 /* Burger777Page.js */,
 				277FFC88B6675AA3DA37F68F /* PrivacyInfo.xcprivacy */,
 				5D7D334F63253E24D6E36F90 /* Info.plist */,
 			);
@@ -187,7 +187,7 @@
 		990EF5D838D3733C2FA8A4F2 /* Core */ = {
 			isa = PBXGroup;
 			children = (
-				7204CCF5E4F8B55E89F1F60F /* KioskConfiguration.swift */,
+				7204CCF5E4F8B55E89F1F60F /* Burger777Configuration.swift */,
 				FB9E5BEA346004349173F098 /* RefreshPlan.swift */,
 				4ED203E05ADC9C7397A249A3 /* ScrollPlan.swift */,
 			);
@@ -205,7 +205,7 @@
 		16D3D1FD4323924623463A1F /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				676A214FBD980261F26E29C9 /* 777 Kiosk.app */,
+				676A214FBD980261F26E29C9 /* Burger777.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -224,9 +224,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		62A4E8058231D745CD01CE7C /* 777 Kiosk */ = {
+		62A4E8058231D745CD01CE7C /* Burger777 */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = CB820AFB93E42D1630170B33 /* Build configuration list for PBXNativeTarget "777 Kiosk" */;
+			buildConfigurationList = CB820AFB93E42D1630170B33 /* Build configuration list for PBXNativeTarget "Burger777" */;
 			buildPhases = (
 				9A5117DB62F4057162CDC9A6 /* Sources */,
 				344A352085EE9B65AC5A839E /* Frameworks */,
@@ -234,9 +234,9 @@
 			);
 			buildRules = ();
 			dependencies = ();
-			name = "777 Kiosk";
-			productName = "777 Kiosk";
-			productReference = 676A214FBD980261F26E29C9 /* 777 Kiosk.app */;
+			name = "Burger777";
+			productName = "Burger777";
+			productReference = 676A214FBD980261F26E29C9 /* Burger777.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -255,7 +255,7 @@
                     };
                 };
             };
-			buildConfigurationList = 4718042A6AFECAC411217117 /* Build configuration list for PBXProject "777-Kiosk" */;
+			buildConfigurationList = 4718042A6AFECAC411217117 /* Build configuration list for PBXProject "Burger777" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = ar;
 			hasScannedForEncodings = 0;
@@ -265,7 +265,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				62A4E8058231D745CD01CE7C /* 777 Kiosk */,
+				62A4E8058231D745CD01CE7C /* Burger777 */,
 			);
 		};
 /* End PBXProject section */
@@ -276,7 +276,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				74CA07308CC5B00FE4990454 /* Assets.xcassets in Resources */,
-				08F36E2495BFE3ADB7C394D7 /* KioskPage.js in Resources */,
+				08F36E2495BFE3ADB7C394D7 /* Burger777Page.js in Resources */,
 				C13A2D8065F3ECE8D105C8D0 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -288,13 +288,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A5F12ACB3172C37193DA3C04 /* KioskApp.swift in Sources */,
+				A5F12ACB3172C37193DA3C04 /* Burger777App.swift in Sources */,
 				FDE24CDD9A0394D2C996387D /* Access.swift in Sources */,
 				B16A4FC63659E1154744273D /* AdminView.swift in Sources */,
 				0D921BDD1D4936EB95CBCE31 /* Brand.swift in Sources */,
 				637AD78DA99124B5727716E9 /* Browser.swift in Sources */,
 				7ED29477FDFF963F6389F2FD /* PINView.swift in Sources */,
-				87C2A0B19E6AE23900E6F07C /* KioskConfiguration.swift in Sources */,
+				87C2A0B19E6AE23900E6F07C /* Burger777Configuration.swift in Sources */,
 				A6667AE49FBD771E12C02B57 /* RefreshPlan.swift in Sources */,
 				71A3CFAD46E08941475733EE /* ScrollPlan.swift in Sources */,
 			);
@@ -358,9 +358,9 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.burger777.kiosk;
-				PRODUCT_MODULE_NAME = Kiosk777;
-				PRODUCT_NAME = "777 Kiosk";
+				PRODUCT_BUNDLE_IDENTIFIER = com.burger777.app;
+				PRODUCT_MODULE_NAME = Burger777;
+				PRODUCT_NAME = "Burger777";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -381,9 +381,9 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.burger777.kiosk;
-				PRODUCT_MODULE_NAME = Kiosk777;
-				PRODUCT_NAME = "777 Kiosk";
+				PRODUCT_BUNDLE_IDENTIFIER = com.burger777.app;
+				PRODUCT_MODULE_NAME = Burger777;
+				PRODUCT_NAME = "Burger777";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -395,7 +395,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		4718042A6AFECAC411217117 /* Build configuration list for PBXProject "777-Kiosk" */ = {
+		4718042A6AFECAC411217117 /* Build configuration list for PBXProject "Burger777" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				B1E3D70049D13E5536BD21D1 /* Debug */,
@@ -404,7 +404,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		CB820AFB93E42D1630170B33 /* Build configuration list for PBXNativeTarget "777 Kiosk" */ = {
+		CB820AFB93E42D1630170B33 /* Build configuration list for PBXNativeTarget "Burger777" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				E130A21F856F620B0FECC613 /* Debug */,

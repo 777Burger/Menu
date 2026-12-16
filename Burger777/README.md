@@ -1,12 +1,12 @@
-# 777 Kiosk
+# Burger777
 
-تطبيق iPad أصلي لعرض [منيو 777](https://777burger.github.io/Menu/) بملء الشاشة. يستخدم Swift وSwiftUI وWKWebView، ويستهدف iPadOS 16 فأحدث بما فيه iPad الجيل الثامن. المشروع مستقل عن مستودع المنيو، ولا يطلب أي حزم أو خادم إدارة أو اشتراك لتشغيله.
+تطبيق iPad أصلي لعرض [منيو 777](https://777burger.github.io/Menu/) بملء الشاشة. يستخدم Swift وSwiftUI وWKWebView، ويستهدف iPadOS 16 فأحدث بما فيه iPad الجيل الثامن. المشروع في مجلد مستقل داخل مستودع المنيو، ولا يطلب أي حزم أو خادم إدارة أو اشتراك لتشغيله.
 
 ## تجهيز أول جهاز
 
-1. انسخ مجلد `777-Kiosk` كاملًا إلى جهاز Mac، أو فك ضغط الأرشيف أولًا. استخدم Xcode 16 أو أحدث مع دعم إصدار iPadOS المثبّت على الجهاز.
-2. افتح `777-Kiosk.xcodeproj` وحدّد مخطط التشغيل **777 Kiosk**. لتجربة المحاكي اختر iPad من قائمة الوجهات ثم **Product → Run**. يمكنك تثبيت محاكي iOS من إعدادات Xcode إذا لم يتوفر.
-3. للتثبيت على iPad فعلي، أضف حساب Apple من **Xcode → Settings → Accounts**. حدّد المشروع ثم هدف **777 Kiosk** وافتح **Signing & Capabilities**. أبقِ **Automatically manage signing** مفعّلًا واختر **Team**. المعرّف المبدئي هو `com.burger777.kiosk`. استبدله بمعرّف فريد تملكه إذا لم يكن متاحًا. ثبّت المعرّف والفريق في التحديثات اللاحقة للحفاظ على بيانات الجهاز.
+1. انسخ مجلد `Burger777` كاملًا إلى جهاز Mac، أو فك ضغط الأرشيف أولًا. استخدم Xcode 16 أو أحدث مع دعم إصدار iPadOS المثبّت على الجهاز.
+2. افتح `Burger777.xcodeproj` وحدّد مخطط التشغيل **Burger777**. لتجربة المحاكي اختر iPad من قائمة الوجهات ثم **Product → Run**. يمكنك تثبيت محاكي iOS من إعدادات Xcode إذا لم يتوفر.
+3. للتثبيت على iPad فعلي، أضف حساب Apple من **Xcode → Settings → Accounts**. حدّد المشروع ثم هدف **Burger777** وافتح **Signing & Capabilities**. أبقِ **Automatically manage signing** مفعّلًا واختر **Team**. المعرّف المبدئي هو `com.burger777.app`. استبدله بمعرّف فريد تملكه إذا لم يكن متاحًا. إذا كان التطبيق مثبتًا بالفعل، استخدم **Bundle Identifier** وفريق التوقيع نفسيهما اللذين استُخدما لتثبيت النسخة السابقة حتى تحتفظ بإعدادات الجهاز والرقم السري. يعتبر iPadOS المعرّف المختلف تطبيقًا منفصلًا.
 4. صِل iPad بالـ Mac، افتح قفله ووافق على الوثوق بالكمبيوتر. فعّل **نمط المطوّر** من **الإعدادات ← الخصوصية والأمان** عند طلب النظام، ثم أعد التشغيل وأكّد التفعيل.
 5. اختر iPad وجهةً للتشغيل واضغط **⌘R**. إذا طلب iPad الوثوق بتطبيق المطور، راجع **الإعدادات ← عام ← VPN وإدارة الجهاز**. أعد فتح التطبيق بعد فصل الكابل للتأكد من التثبيت.
 6. **قبل تسليم الجهاز للعميل**، أدخل رقم إدارة من ستة أرقام وأعد إدخاله للتأكيد. احتفظ به في مكان آمن. عند غياب الرقم من Keychain تظهر شاشة الإنشاء. لا يوجد رقم رئيسي أو رمز تجاوز داخل التطبيق.
@@ -54,7 +54,7 @@
 من مجلد المشروع على Mac، ينفّذ الأمر التالي بناء محاكي دون توقيع. يتطلب Xcode كاملًا وبيئة iOS Simulator.
 
 ```sh
-xcodebuild -project 777-Kiosk.xcodeproj -scheme "777 Kiosk" \
+xcodebuild -project Burger777.xcodeproj -scheme "Burger777" \
   -configuration Debug -destination 'generic/platform=iOS Simulator' \
   CODE_SIGNING_ALLOWED=NO build
 ```
@@ -63,8 +63,8 @@ xcodebuild -project 777-Kiosk.xcodeproj -scheme "777 Kiosk" \
 
 ```sh
 mkdir -p .build
-swiftc -swift-version 5 -warnings-as-errors Core/*.swift Tests/main.swift -o .build/KioskCoreTests
-.build/KioskCoreTests
+swiftc -swift-version 5 -warnings-as-errors Core/*.swift Tests/main.swift -o .build/Burger777CoreTests
+.build/Burger777CoreTests
 ```
 
 ### ما نُفّذ في بيئة Linux
