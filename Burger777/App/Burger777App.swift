@@ -1,6 +1,7 @@
 import SwiftUI
 
 @main
+@MainActor
 struct Burger777App: App {
     var body: some Scene {
         WindowGroup {
@@ -25,6 +26,7 @@ private struct Burger777Root: View {
             Palette.background.ignoresSafeArea()
             MenuSurface(browser: browser)
                 .ignoresSafeArea()
+                .allowsHitTesting(access.screen == .customer)
                 .accessibilityHidden(access.screen != .customer)
             if access.screen == .customer {
                 if !browser.hasMenu {
@@ -41,6 +43,7 @@ private struct Burger777Root: View {
             if access.screen == .admin || access.screen == .change {
                 AdminView(browser: browser, brand: brand, access: access)
                     .environment(\.layoutDirection, .rightToLeft)
+                    .allowsHitTesting(access.screen == .admin)
                     .accessibilityHidden(access.screen == .change)
             }
             if [.unlock, .change, .create].contains(access.screen) {
@@ -53,7 +56,7 @@ private struct Burger777Root: View {
                 if access.screen == .unavailable {
                     VStack(spacing: 22) {
                         Image(systemName: "lock.trianglebadge.exclamationmark").font(.largeTitle)
-                        Text("تعذّر فتح سلسلة المفاتيح. افتح قفل الجهاز وأعد المحاولة.")
+                        Text("تعذّر فتح بيانات الدخول. افتح قفل الجهاز وأعد المحاولة.")
                         Button("إعادة المحاولة") { access.start() }.buttonStyle(.bordered)
                     }
                 }

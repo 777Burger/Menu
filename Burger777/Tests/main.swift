@@ -38,21 +38,53 @@ private var config = Burger777Configuration()
 let suite = "test.Burger777.\(UUID().uuidString)"
 let defaults = UserDefaults(suiteName: suite)!
 defer { defaults.removePersistentDomain(forName: suite) }
-check(Burger777Configuration.read(from: defaults) == config, "factory settings")
+let testDirectory = FileManager.default.temporaryDirectory.appendingPathComponent(suite)
+let testFile = testDirectory.appendingPathComponent("Burger777-settings.json")
+defer { try? FileManager.default.removeItem(at: testDirectory) }
+let store = ConfigurationStore(defaults: defaults, directory: testDirectory)
+check(store.read() == config, "factory settings")
 config.home = custom
 config.idleSeconds = 10
 config.pointsPerSecond = 55
 config.autoScroll = false
 config.refreshMinutes = 0
 config.showLogo = true
-try config.save(to: defaults)
-check(Burger777Configuration.read(from: defaults) == config, "all settings persist")
+defaults.set(try JSONEncoder().encode(config), forKey: "configuration.v1")
+check(store.read() == config, "read settings saved before the update")
 var corrupt = config
 corrupt.idleSeconds = -5
-try corrupt.save(to: defaults)
-check(Burger777Configuration.read(from: defaults) == Burger777Configuration(), "out-of-range data")
+defaults.set(try JSONEncoder().encode(corrupt), forKey: "configuration.v1")
+check(store.read() == Burger777Configuration(), "out-of-range data")
 defaults.set(Data([0xff]), forKey: "configuration.v1")
-check(Burger777Configuration.read(from: defaults) == Burger777Configuration(), "malformed data")
+check(store.read() == Burger777Configuration(), "malformed data")
+try store.save(config)
+check(store.read() == config, "all settings persist")
+defaults.removeObject(forKey: "configuration.v1")
+check(ConfigurationStore(defaults: defaults, directory: testDirectory).read() == config, "cold read from disk")
+do {
+    try store.save(corrupt)
+    fatalError("invalid settings were accepted")
+} catch ConfigurationStore.Failure.invalidSettings {}
+check(store.read() == config, "invalid save keeps previous settings")
+try store.save(config)
+try Data([0xff]).write(to: testFile)
+check(store.read() == config, "recover settings from the defaults mirror")
+var second = config
+second.home = home
+second.autoScroll = true
+second.refreshMinutes = 1440
+second.pointsPerSecond = 150
+second.idleSeconds = 600
+second.showLogo = false
+try store.save(second)
+check(store.read() == second, "replacement survives a new read")
+let unwritable = ConfigurationStore(defaults: defaults, directory: testFile)
+do {
+    try unwritable.save(config)
+    fatalError("save reported success with an unavailable directory")
+} catch {
+    check(store.read() == second, "write failure preserves the previous snapshot")
+}
 
 let t0 = Date(timeIntervalSince1970: 1_700_000_000)
 func t(_ seconds: Double) -> Date { t0.addingTimeInterval(seconds) }

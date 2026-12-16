@@ -42,17 +42,44 @@ struct Burger777Configuration: Codable, Equatable {
             && (5...150).contains(pointsPerSecond)
             && (5...600).contains(idleSeconds)
     }
+}
 
-    static func read(from defaults: UserDefaults = .standard) -> Self {
-        guard let data = defaults.data(forKey: "configuration.v1"),
-              let value = try? JSONDecoder().decode(Self.self, from: data),
-              value.isValid else { return Self() }
+/// Save the entire snapshot before leaving the admin screen. Keep the existing
+/// defaults key for upgrades from the original build and recovery of a damaged file.
+struct ConfigurationStore {
+    private let defaults: UserDefaults
+    private let directory: URL?
+    enum Failure: Error { case invalidSettings }
+    private static let key = "configuration.v1"
+
+    init(defaults: UserDefaults = .standard, directory: URL? = nil) {
+        self.defaults = defaults
+        self.directory = directory ?? FileManager.default.urls(
+            for: .applicationSupportDirectory, in: .userDomainMask
+        ).first
+    }
+
+    private var file: URL? { directory?.appendingPathComponent("Burger777-settings.json") }
+
+    private func decode(_ data: Data?) -> Burger777Configuration? {
+        guard let data,
+              let value = try? JSONDecoder().decode(Burger777Configuration.self, from: data),
+              value.isValid else { return nil }
         return value
     }
 
-    func save(to defaults: UserDefaults = .standard) throws {
-        let data = try JSONEncoder().encode(self)
-        defaults.set(data, forKey: "configuration.v1")
+    func read() -> Burger777Configuration {
+        if let file, let value = decode(try? Data(contentsOf: file)) { return value }
+        return decode(defaults.data(forKey: Self.key)) ?? Burger777Configuration()
+    }
+
+    func save(_ value: Burger777Configuration) throws {
+        guard value.isValid else { throw Failure.invalidSettings }
+        guard let directory, let file else { throw CocoaError(.fileNoSuchFile) }
+        let data = try JSONEncoder().encode(value)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try data.write(to: file, options: [.atomic, .completeFileProtection])
+        defaults.set(data, forKey: Self.key)
     }
 }
 

@@ -9,12 +9,11 @@ struct AdminView: View {
     @ObservedObject var brand: Brand
     @ObservedObject var access: Access
     @State private var draft: Burger777Configuration
-    @State private var address: String
+    @StateObject private var address: MenuAddressInput
     @State private var photo: PhotosPickerItem?
     @State private var importing = false
     @State private var errorText = ""
     @State private var guided = UIAccessibility.isGuidedAccessEnabled
-    @FocusState private var editingAddress: Bool
     private let intervals = [0, 1, 5, 10, 15, 30, 60, 120, 360, 720, 1440]
 
     init(browser: Browser, brand: Brand, access: Access) {
@@ -22,7 +21,7 @@ struct AdminView: View {
         self.brand = brand
         self.access = access
         _draft = State(initialValue: browser.settings)
-        _address = State(initialValue: browser.settings.home.absoluteString)
+        _address = StateObject(wrappedValue: MenuAddressInput(url: browser.settings.home))
     }
 
     var body: some View {
@@ -36,7 +35,10 @@ struct AdminView: View {
                         .environment(\.layoutDirection, .leftToRight)
                 }
                 Spacer()
-                Button("إلغاء") { access.cancel() }.disabled(importing)
+                Button("إلغاء") {
+                    address.finish()
+                    access.cancel()
+                }.disabled(importing)
                 Button("حفظ وخروج") { saveAndExit() }
                     .buttonStyle(.borderedProminent)
                     .foregroundColor(Palette.background)
@@ -72,24 +74,35 @@ struct AdminView: View {
 
     private var website: some View {
         panel("الموقع والمزامنة", symbol: "globe") {
-            TextField("https://", text: $address)
-                .font(.system(.body, design: .monospaced))
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .keyboardType(.URL)
-                .focused($editingAddress)
-                .submitLabel(.done)
+            MenuAddressField(input: address)
                 .environment(\.layoutDirection, .leftToRight)
-                .padding(14)
+                .frame(maxWidth: .infinity, minHeight: 52)
+                .padding(.horizontal, 14)
                 .background(Palette.background, in: RoundedRectangle(cornerRadius: 12))
-                .accessibilityLabel("رابط المنيو")
-            HStack {
-                Button("استعادة رابط المطعم") { address = MenuAddress.original.absoluteString }
-                Spacer()
-                if MenuAddress.parse(address) == nil {
-                    Text("أدخل رابط HTTPS صالحًا").foregroundColor(Palette.amber)
+                .overlay {
+                    RoundedRectangle(cornerRadius: 12)
+                        .stroke(address.focused ? Palette.amber : Color.clear, lineWidth: 1.5)
+                        .allowsHitTesting(false)
                 }
-            }.font(.callout)
+            HStack(spacing: 16) {
+                Button { address.selectAddress() } label: {
+                    Label("تحرير الرابط", systemImage: "pencil")
+                }
+                .keyboardShortcut("l", modifiers: .command)
+                PasteButton(payloadType: String.self) { strings in
+                    if let value = strings.first { address.replace(with: value) }
+                }
+                .accessibilityLabel("لصق رابط المنيو")
+                Spacer()
+                Button("استعادة رابط المطعم") {
+                    address.replace(with: MenuAddress.original.absoluteString)
+                }
+            }
+            .font(.callout)
+            .frame(minHeight: 44)
+            if MenuAddress.parse(address.text) == nil {
+                Text("أدخل رابط HTTPS صالحًا").font(.callout).foregroundColor(Palette.amber)
+            }
             Divider()
             HStack {
                 Text("التحديث التلقائي")
@@ -185,7 +198,7 @@ struct AdminView: View {
                 Text(guided ? "الوصول الموجّه مفعّل" : "الوصول الموجّه غير مفعّل")
                 Spacer()
                 Button("تغيير الرقم السري") {
-                    editingAddress = false
+                    address.finish()
                     access.requestChange()
                 }.buttonStyle(.bordered).disabled(importing)
             }
@@ -240,7 +253,6 @@ struct AdminView: View {
 
     private func syncNow() {
         guard let home = validAddress() else { return }
-        editingAddress = false
         if home == browser.settings.home {
             browser.sync()
         } else {
@@ -252,7 +264,8 @@ struct AdminView: View {
     }
 
     private func validAddress() -> URL? {
-        let url = MenuAddress.parse(address)
+        address.finish()
+        let url = MenuAddress.parse(address.text)
         if url == nil {
             errorText = "استخدم رابطًا يبدأ بـ https:// من دون مسافات أو بيانات دخول."
         }

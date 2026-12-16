@@ -53,7 +53,7 @@ final class Brand: ObservableObject {
 }
 
 enum Palette {
-    static let background = Color("LaunchBackground")
+    static let background = Color(.sRGB, red: 0.125, green: 0.098, blue: 0.078, opacity: 1)
     static let panel = Color(red: 0.18, green: 0.145, blue: 0.123)
     static let amber = Color(red: 1.0, green: 0.702, blue: 0.235)
     static let cream = Color(red: 1, green: 0.959, blue: 0.875)
@@ -63,12 +63,25 @@ struct RestaurantMark: View {
     let logo: UIImage?
     let size: CGFloat
 
+    // Some runner versions put app assets in a nested SwiftPM resource bundle.
+    private static let markBundle: Bundle = {
+        if UIImage(named: "Mark") != nil { return .main }
+        let urls = Bundle.main.urls(forResourcesWithExtension: "bundle", subdirectory: nil) ?? []
+        for url in urls {
+            if let bundle = Bundle(url: url),
+               UIImage(named: "Mark", in: bundle, compatibleWith: nil) != nil {
+                return bundle
+            }
+        }
+        return .main
+    }()
+
     var body: some View {
         Group {
             if let logo {
                 Image(uiImage: logo).resizable().scaledToFit()
             } else {
-                Image("Mark").resizable().scaledToFit()
+                Image("Mark", bundle: Self.markBundle).resizable().scaledToFit()
             }
         }
         .frame(width: size, height: size)

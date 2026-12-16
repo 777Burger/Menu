@@ -18,6 +18,14 @@
 			isa = PBXBuildFile;
 			fileRef = CD40FB1C2F5E9D956878943A /* AdminView.swift */;
 		};
+		2CF334869847400398986DC2 /* MenuAddressField.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = D990A68FF6B34080AFBE7C98 /* MenuAddressField.swift */;
+		};
+		0FC4F9627EF0402FBFC7A49D /* DeviceServices.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = B573E8C4C8C946EAB159F5B0 /* DeviceServices.swift */;
+		};
 		0D921BDD1D4936EB95CBCE31 /* Brand.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 820BD5DA636754A0B72925C5 /* Brand.swift */;
@@ -73,6 +81,18 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = "AdminView.swift";
+			sourceTree = "<group>";
+		};
+		D990A68FF6B34080AFBE7C98 /* MenuAddressField.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "MenuAddressField.swift";
+			sourceTree = "<group>";
+		};
+		B573E8C4C8C946EAB159F5B0 /* DeviceServices.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "DeviceServices.swift";
 			sourceTree = "<group>";
 		};
 		820BD5DA636754A0B72925C5 /* Brand.swift */ = {
@@ -173,6 +193,8 @@
 				445029240106CB45232C8C56 /* Burger777App.swift */,
 				BF815A3DD510F6F960343079 /* Access.swift */,
 				CD40FB1C2F5E9D956878943A /* AdminView.swift */,
+				D990A68FF6B34080AFBE7C98 /* MenuAddressField.swift */,
+				B573E8C4C8C946EAB159F5B0 /* DeviceServices.swift */,
 				820BD5DA636754A0B72925C5 /* Brand.swift */,
 				D0A752A09EB1B3AB074E1328 /* Browser.swift */,
 				C1987DF88C04DBC56C8CA5E3 /* PINView.swift */,
@@ -291,6 +313,8 @@
 				A5F12ACB3172C37193DA3C04 /* Burger777App.swift in Sources */,
 				FDE24CDD9A0394D2C996387D /* Access.swift in Sources */,
 				B16A4FC63659E1154744273D /* AdminView.swift in Sources */,
+				2CF334869847400398986DC2 /* MenuAddressField.swift in Sources */,
+				0FC4F9627EF0402FBFC7A49D /* DeviceServices.swift in Sources */,
 				0D921BDD1D4936EB95CBCE31 /* Brand.swift in Sources */,
 				637AD78DA99124B5727716E9 /* Browser.swift in Sources */,
 				7ED29477FDFF963F6389F2FD /* PINView.swift in Sources */,
@@ -352,7 +376,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
@@ -375,7 +399,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
